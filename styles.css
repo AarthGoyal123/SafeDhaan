@@ -340,6 +340,11 @@ button {
   border-radius: 8px;
 }
 
+.order-row.selected {
+  border-color: var(--brand);
+  background: linear-gradient(90deg, rgba(14, 124, 102, 0.12), transparent);
+}
+
 .order-row h4,
 .timeline-item h4,
 .buyer-card h4 {
@@ -463,7 +468,8 @@ button {
 
 .segmented {
   display: inline-grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(74px, 1fr);
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
@@ -540,6 +546,61 @@ button {
   padding: 14px;
 }
 
+.section-title {
+  margin: 18px 0 10px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.alert-row,
+.audit-list div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 12px;
+  color: var(--red);
+  background: color-mix(in srgb, var(--red) 8%, var(--surface));
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.alert-row.good {
+  color: var(--brand-strong);
+  background: color-mix(in srgb, var(--brand) 10%, var(--surface));
+}
+
+.audit-list {
+  display: grid;
+  gap: 8px;
+  max-height: 280px;
+  overflow: auto;
+}
+
+.audit-list div {
+  color: var(--muted);
+  background: var(--surface-soft);
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.action-grid .chip {
+  width: 100%;
+  min-height: 44px;
+}
+
+.ok-text {
+  color: var(--brand-strong);
+}
+
+.bad-text {
+  color: var(--red);
+}
+
 .toast {
   position: fixed;
   right: 22px;
@@ -605,7 +666,8 @@ button {
   }
 
   .stats-grid,
-  .metric-grid {
+  .metric-grid,
+  .action-grid {
     grid-template-columns: 1fr;
   }
 
