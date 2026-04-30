@@ -1,0 +1,17 @@
+{
+  "name": "SafeDhaan",
+  "short_name": "SafeDhaan",
+  "description": "B2B rice trade protection with buyer verification, escrow, GPS proof, and lab-backed disputes.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#0e7c66",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
