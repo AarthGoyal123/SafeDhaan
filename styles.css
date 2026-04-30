@@ -39,7 +39,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: 0;
 }
 
@@ -521,7 +521,8 @@ button {
   gap: 14px;
 }
 
-.order-form label {
+.order-form label,
+.tool-form label {
   display: grid;
   gap: 7px;
   color: var(--muted);
@@ -530,7 +531,9 @@ button {
 }
 
 .order-form input,
-.order-form select {
+.order-form select,
+.tool-form input,
+.tool-form select {
   width: 100%;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -601,6 +604,80 @@ button {
   color: var(--red);
 }
 
+.tool-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tool-form.compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tool-form .primary-action {
+  align-self: end;
+}
+
+.document-preview,
+.script-box {
+  display: grid;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  padding: 14px;
+  line-height: 1.55;
+}
+
+.document-preview span,
+.script-box {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.check-row:last-child {
+  border-bottom: 0;
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .hero-band,
+  #sidePanel,
+  .support-panel,
+  .top-actions,
+  .nav-list {
+    display: none !important;
+  }
+
+  .app-shell,
+  .content-grid {
+    display: block;
+  }
+
+  .main,
+  .panel {
+    box-shadow: none;
+    border: 0;
+    padding: 0;
+  }
+}
+
 .toast {
   position: fixed;
   right: 22px;
@@ -667,7 +744,9 @@ button {
 
   .stats-grid,
   .metric-grid,
-  .action-grid {
+  .action-grid,
+  .tool-form,
+  .tool-form.compact {
     grid-template-columns: 1fr;
   }
 

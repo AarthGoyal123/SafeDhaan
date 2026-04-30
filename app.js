@@ -8,6 +8,8 @@ const icons = {
   lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
   truck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 17H6V5h11v12h-2"/><path d="M17 8h3l2 4v5h-2"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>`,
   scale: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m16 16 3-8 3 8c-.9 1.3-5.1 1.3-6 0Z"/><path d="m2 16 3-8 3 8c-.9 1.3-5.1 1.3-6 0Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 8h18"/></svg>`,
+  calculator: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>`,
+  users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>`,
   ops: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V22a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H2a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 1 1 6.2 4l.1.1a1.7 1.7 0 0 0 1.9.3h.1A1.7 1.7 0 0 0 10 2.8V2a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 1 1 19.8 6l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1A1.7 1.7 0 0 0 21.2 10H22a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>`,
   plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`,
   theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 7.5A9 9 0 1 1 12 3Z"/></svg>`,
@@ -20,6 +22,8 @@ const screens = [
   { id: "escrow", label: "Escrow", icon: "lock" },
   { id: "logistics", label: "Logistics", icon: "truck" },
   { id: "disputes", label: "Disputes", icon: "scale" },
+  { id: "tools", label: "Miller Tools", icon: "calculator" },
+  { id: "pilot", label: "Pilot CRM", icon: "users" },
   { id: "ops", label: "Ops & Edge Cases", icon: "ops" },
 ];
 
@@ -158,13 +162,51 @@ const form = document.querySelector("#orderForm");
 function loadState() {
   const saved = localStorage.getItem("safedhaan-state-v2");
   if (saved) {
-    return JSON.parse(saved);
+    const parsed = JSON.parse(saved);
+    return {
+      ...defaultState(),
+      ...parsed,
+      calculator: { ...defaultState().calculator, ...(parsed.calculator || {}) },
+      pilotLeads: parsed.pilotLeads || defaultState().pilotLeads,
+    };
   }
+  return defaultState();
+}
+
+function defaultState() {
   return {
     screen: "dashboard",
     role: "miller",
     orders: structuredClone(seedOrders),
     selectedOrderId: seedOrders[0].id,
+    pilotLeads: [
+      {
+        id: "lead-001",
+        mill: "Vijay Rice Mill",
+        owner: "Vijay Kumar",
+        phone: "98XXXXXX21",
+        city: "Karnal",
+        stage: "training",
+        pain: "Payments delayed 75 days",
+      },
+      {
+        id: "lead-002",
+        mill: "Sharma Sortex Foods",
+        owner: "Anil Sharma",
+        phone: "99XXXXXX48",
+        city: "Taraori",
+        stage: "interested",
+        pain: "Buyer deductions on quality",
+      },
+    ],
+    calculator: {
+      monthlyTonnes: 1000,
+      valuePerTonne: 55000,
+      delayDays: 90,
+      interestRate: 18,
+      defaultRate: 2.5,
+      safedhaanFee: 0.5,
+    },
     alerts: [],
   };
 }
@@ -659,6 +701,174 @@ function runDisputeAction(order, action) {
   render();
 }
 
+function renderTools() {
+  const calc = state.calculator;
+  const monthlyValue = calc.monthlyTonnes * calc.valuePerTonne;
+  const workingCapitalCost = monthlyValue * (calc.delayDays / 365) * (calc.interestRate / 100);
+  const defaultLoss = monthlyValue * (calc.defaultRate / 100);
+  const safedhaanCost = monthlyValue * (calc.safedhaanFee / 100);
+  const estimatedSavings = Math.max(0, workingCapitalCost + defaultLoss - safedhaanCost);
+  const order = selectedOrder();
+  const buyer = buyerFor(order);
+
+  mainPanel.innerHTML = `
+    ${panelHeader("Miller tools", "Show the value in one visit", "Use this during a mill visit to estimate trapped cash, default exposure, and SafeDhaan fee comparison.")}
+    <form class="tool-form" id="calculatorForm">
+      <label>
+        Monthly rice volume, tonnes
+        <input name="monthlyTonnes" type="number" min="1" value="${calc.monthlyTonnes}" />
+      </label>
+      <label>
+        Average sale value per tonne
+        <input name="valuePerTonne" type="number" min="10000" value="${calc.valuePerTonne}" />
+      </label>
+      <label>
+        Current payment delay, days
+        <input name="delayDays" type="number" min="1" value="${calc.delayDays}" />
+      </label>
+      <label>
+        Borrowing interest rate, %
+        <input name="interestRate" type="number" min="0" step="0.1" value="${calc.interestRate}" />
+      </label>
+      <label>
+        Expected default/deduction risk, %
+        <input name="defaultRate" type="number" min="0" step="0.1" value="${calc.defaultRate}" />
+      </label>
+      <label>
+        SafeDhaan fee, %
+        <input name="safedhaanFee" type="number" min="0" step="0.1" value="${calc.safedhaanFee}" />
+      </label>
+    </form>
+    <div class="stats-grid">
+      <div class="stat"><strong>${formatLakh(monthlyValue)}</strong><span>monthly trade value</span></div>
+      <div class="stat"><strong>${formatLakh(workingCapitalCost)}</strong><span>delay financing cost</span></div>
+      <div class="stat"><strong>${formatLakh(estimatedSavings)}</strong><span>estimated monthly saving</span></div>
+    </div>
+    <div class="document-preview" id="summaryText">
+      <strong>SafeDhaan Protected Order Summary</strong>
+      <span>Order: ${order.id}</span>
+      <span>Buyer: ${buyer.name} | Score: ${buyer.score}/900</span>
+      <span>Miller: ${order.miller}</span>
+      <span>Grade: ${order.grade} | Quantity: ${order.quantity} tonnes</span>
+      <span>Value: ${formatInr(orderAmount(order))}</span>
+      <span>Status: ${statusLabel(order)} | Escrow: ${order.escrow} | GPS: ${order.gps}</span>
+      <span>Rule: no dispatch before escrow, lab-backed dispute decision, full audit trail.</span>
+    </div>
+  `;
+
+  sidePanel.innerHTML = `
+    ${panelHeader("Sales helper", "Ready-to-use proof", "Works offline after first load and does not expose private secrets.")}
+    <button class="primary-action full" id="copySummary">${icons.shield} Copy Order Summary</button>
+    <button class="chip full-width" id="printPage">Print / Save PDF</button>
+    <div class="section-title">Hindi pitch</div>
+    <div class="script-box">Namaste sir. SafeDhaan mein buyer pehle paisa safe escrow account mein lock karta hai. Aap tabhi rice bhejte ho jab dashboard green signal deta hai. Delivery GPS se confirm hoti hai, aur dispute aaye toh NABL lab decision deta hai.</div>
+    <div class="section-title">Why people use it</div>
+    <div class="status-row"><span>Payment chase reduced</span><strong>Yes</strong></div>
+    <div class="status-row"><span>Buyer trust visible</span><strong>Score</strong></div>
+    <div class="status-row"><span>Quality fight handled</span><strong>Lab</strong></div>
+  `;
+
+  mainPanel.querySelector("#calculatorForm").addEventListener("change", (event) => {
+    const field = event.target.name;
+    state.calculator[field] = Number(event.target.value || 0);
+    saveState();
+    renderTools();
+  });
+  sidePanel.querySelector("#copySummary").addEventListener("click", () => {
+    const text = mainPanel.querySelector("#summaryText").innerText;
+    navigator.clipboard?.writeText(text);
+    showToast("Order summary copied for WhatsApp, email, or a sales follow-up.");
+  });
+  sidePanel.querySelector("#printPage").addEventListener("click", () => window.print());
+}
+
+function renderPilot() {
+  mainPanel.innerHTML = `
+    ${panelHeader("Pilot CRM", "Manage first mills without paid software", "Track prospects, onboarding stage, pain point, and next action directly in the browser.")}
+    <form class="tool-form compact" id="leadForm">
+      <label>Mill name<input name="mill" required placeholder="Example Rice Mill" /></label>
+      <label>Owner<input name="owner" required placeholder="Owner name" /></label>
+      <label>Phone<input name="phone" required placeholder="Masked or real local only" /></label>
+      <label>City<input name="city" required placeholder="Karnal" /></label>
+      <label>
+        Stage
+        <select name="stage">
+          <option>new</option>
+          <option>interested</option>
+          <option>training</option>
+          <option>pilot-ready</option>
+          <option>active</option>
+        </select>
+      </label>
+      <label>Pain point<input name="pain" placeholder="Payment delay, deduction, buyer fraud" /></label>
+      <button class="primary-action full" type="submit">${icons.plus} Add Mill</button>
+    </form>
+    <div class="buyer-list">
+      ${state.pilotLeads
+        .map(
+          (lead) => `
+          <article class="buyer-card">
+            <div>
+              <h4>${lead.mill}</h4>
+              <p class="muted">${lead.owner} | ${lead.phone} | ${lead.city}</p>
+              <span class="chip blue">${lead.stage}</span>
+              <span class="chip">${lead.pain || "No pain point logged"}</span>
+            </div>
+            <button class="chip green" data-advance-lead="${lead.id}">Advance</button>
+          </article>
+        `,
+        )
+        .join("")}
+    </div>
+  `;
+
+  const stageCounts = state.pilotLeads.reduce((acc, lead) => {
+    acc[lead.stage] = (acc[lead.stage] || 0) + 1;
+    return acc;
+  }, {});
+
+  sidePanel.innerHTML = `
+    ${panelHeader("Pilot funnel", "Zero-cost launch tracker", "Use masked phone numbers in public demos. Keep real contacts private.")}
+    <div class="status-row"><span>Total mills</span><strong>${state.pilotLeads.length}</strong></div>
+    <div class="status-row"><span>Interested</span><strong>${stageCounts.interested || 0}</strong></div>
+    <div class="status-row"><span>Training</span><strong>${stageCounts.training || 0}</strong></div>
+    <div class="status-row"><span>Pilot-ready</span><strong>${stageCounts["pilot-ready"] || 0}</strong></div>
+    <div class="section-title">Onboarding checklist</div>
+    ${["Owner phone verified", "GST/FSSAI collected", "Bank details verified", "First buyer mapped", "Escrow demo completed", "Support contact saved"]
+      .map((item) => `<label class="check-row"><input type="checkbox" /> ${item}</label>`)
+      .join("")}
+  `;
+
+  mainPanel.querySelector("#leadForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.target);
+    state.pilotLeads.unshift({
+      id: `lead-${Date.now()}`,
+      mill: formData.get("mill"),
+      owner: formData.get("owner"),
+      phone: formData.get("phone"),
+      city: formData.get("city"),
+      stage: formData.get("stage"),
+      pain: formData.get("pain"),
+    });
+    saveState();
+    showToast("Mill added to pilot CRM.");
+    renderPilot();
+  });
+
+  mainPanel.querySelectorAll("[data-advance-lead]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const stages = ["new", "interested", "training", "pilot-ready", "active"];
+      const lead = state.pilotLeads.find((item) => item.id === button.dataset.advanceLead);
+      const nextStage = stages[Math.min(stages.indexOf(lead.stage) + 1, stages.length - 1)];
+      lead.stage = nextStage;
+      saveState();
+      showToast(`${lead.mill} moved to ${nextStage}.`);
+      renderPilot();
+    });
+  });
+}
+
 function renderOps() {
   const order = selectedOrder();
   const checklist = [
@@ -696,6 +906,8 @@ function renderScreen() {
     escrow: renderEscrow,
     logistics: renderLogistics,
     disputes: renderDisputes,
+    tools: renderTools,
+    pilot: renderPilot,
     ops: renderOps,
   };
   renderers[state.screen]();
