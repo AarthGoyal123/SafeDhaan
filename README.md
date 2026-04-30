@@ -72,6 +72,23 @@ This prototype is intentionally deployable without paid APIs, but a real launch 
 - Legal terms, arbitration clauses, privacy policy, and DPDP consent flow
 - Security testing, rate limiting, monitoring, and backup/restore process
 
+## System Design Pack
+
+Production planning has been added under `docs/`:
+
+- [`docs/SYSTEM_DESIGN.md`](docs/SYSTEM_DESIGN.md): scalable architecture, service boundaries, edge cases, reliability, auditability
+- [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md): first backend API contract for auth, buyers, orders, escrow, logistics, disputes, and ops
+- [`docs/DATA_MODEL.md`](docs/DATA_MODEL.md): PostgreSQL-oriented production data model
+- [`docs/SECURITY_PRIVACY.md`](docs/SECURITY_PRIVACY.md): secret handling, RBAC, payment security, evidence security, DPDP readiness
+- [`docs/DEPLOYMENT_PLAN.md`](docs/DEPLOYMENT_PLAN.md): static prototype deployment and production deployment path
+- [`docs/ROADMAP.md`](docs/ROADMAP.md): phased path from prototype to real pilot
+
+## Sensitive Information Policy
+
+No real secrets should be committed to this repository. Use `.env.example` for placeholder names only, and keep real values in local `.env` files or a deployment secret manager.
+
+The repo ignores `.env`, `.env.*`, private keys, credentials folders, and common generated artifacts.
+
 ## Recommended Production Stack
 
 - Frontend: React or Next.js
