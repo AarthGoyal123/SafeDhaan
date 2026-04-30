@@ -10,6 +10,8 @@ const icons = {
   scale: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m16 16 3-8 3 8c-.9 1.3-5.1 1.3-6 0Z"/><path d="m2 16 3-8 3 8c-.9 1.3-5.1 1.3-6 0Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 8h18"/></svg>`,
   calculator: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>`,
   users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg>`,
+  book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>`,
+  badge: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2 9 8l-6 .8 4.5 4.3-1.1 6.1L12 16l5.6 3.2-1.1-6.1L21 8.8 15 8l-3-6Z"/></svg>`,
   ops: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V22a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H2a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 1 1 6.2 4l.1.1a1.7 1.7 0 0 0 1.9.3h.1A1.7 1.7 0 0 0 10 2.8V2a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 1 1 19.8 6l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1A1.7 1.7 0 0 0 21.2 10H22a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>`,
   plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`,
   theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 7.5A9 9 0 1 1 12 3Z"/></svg>`,
@@ -24,6 +26,8 @@ const screens = [
   { id: "disputes", label: "Disputes", icon: "scale" },
   { id: "tools", label: "Miller Tools", icon: "calculator" },
   { id: "pilot", label: "Pilot CRM", icon: "users" },
+  { id: "guide", label: "Guide", icon: "book" },
+  { id: "trust", label: "Trust Kit", icon: "badge" },
   { id: "ops", label: "Ops & Edge Cases", icon: "ops" },
 ];
 
@@ -179,6 +183,7 @@ function defaultState() {
     role: "miller",
     orders: structuredClone(seedOrders),
     selectedOrderId: seedOrders[0].id,
+    onboardingSeen: false,
     pilotLeads: [
       {
         id: "lead-001",
@@ -247,6 +252,44 @@ function showToast(message) {
   toast.textContent = message;
   document.body.append(toast);
   setTimeout(() => toast.remove(), 3600);
+}
+
+function showOnboarding(force = false) {
+  if (state.onboardingSeen && !force) return;
+  document.querySelector(".tour-backdrop")?.remove();
+  const tour = document.createElement("div");
+  tour.className = "tour-backdrop";
+  tour.innerHTML = `
+    <section class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+      <span class="eyebrow">Welcome to SafeDhaan</span>
+      <h2 id="tourTitle">A protected rice trade demo you can use in the market</h2>
+      <p>SafeDhaan shows the complete journey: verify buyer, lock escrow, dispatch with GPS, handle disputes with lab rules, and track every action.</p>
+      <div class="tour-grid">
+        <div><strong>1</strong><span>Create or open an order</span></div>
+        <div><strong>2</strong><span>Lock escrow before dispatch</span></div>
+        <div><strong>3</strong><span>Validate GPS delivery proof</span></div>
+        <div><strong>4</strong><span>Use Guide and Trust Kit for demos</span></div>
+      </div>
+      <div class="tour-warning">This public prototype uses sample data and simulated escrow. Do not enter real KYC, bank, or private buyer data here.</div>
+      <div class="tour-actions">
+        <button class="chip" id="skipTour">Skip</button>
+        <button class="primary-action" id="startTour">${icons.book} Start guided demo</button>
+      </div>
+    </section>
+  `;
+  document.body.append(tour);
+  tour.querySelector("#skipTour").addEventListener("click", () => {
+    state.onboardingSeen = true;
+    saveState();
+    tour.remove();
+  });
+  tour.querySelector("#startTour").addEventListener("click", () => {
+    state.onboardingSeen = true;
+    state.screen = "guide";
+    saveState();
+    tour.remove();
+    render();
+  });
 }
 
 function renderIcons(root = document) {
@@ -869,6 +912,101 @@ function renderPilot() {
   });
 }
 
+function renderGuide() {
+  const journeys = [
+    ["Miller", "Check buyer score, accept only safe orders, wait for escrow lock, dispatch with GPS, receive release after delivery or lab outcome."],
+    ["Buyer", "Create order, deposit into escrow, track shipment, raise dispute only inside the delivery window with clear reason."],
+    ["Driver", "Start trip, keep GPS active, capture live delivery photo inside warehouse geofence, never upload from gallery."],
+    ["Ops", "Watch blocked orders, resolve stuck escrow states, assign labs, document every manual override."],
+  ];
+
+  mainPanel.innerHTML = `
+    ${panelHeader("Product guide", "How to use SafeDhaan in the field", "A guided operating manual is built into the app so new millers, buyers, and support agents can understand the flow without training software.")}
+    <div class="guide-grid">
+      ${journeys
+        .map(
+          ([title, copy], index) => `
+          <article class="guide-card">
+            <span class="chip green">Path ${index + 1}</span>
+            <h4>${title}</h4>
+            <p class="muted">${copy}</p>
+          </article>
+        `,
+        )
+        .join("")}
+    </div>
+    <div class="section-title">End-to-end walkthrough</div>
+    <div class="stepper">
+      ${[
+        ["1", "Create order", "Buyer selects miller, rice grade, quantity, price, and delivery address."],
+        ["2", "Risk check", "SafeDhaan checks buyer score, KYC, bank status, and order limit."],
+        ["3", "Escrow lock", "Miller sees green signal only after funds are locked."],
+        ["4", "GPS dispatch", "Driver records loading and delivery proof with location checks."],
+        ["5", "Dispute or release", "No dispute means payout release; dispute means lab-backed decision."],
+      ]
+        .map(([num, title, copy]) => `<div class="step"><span class="chip blue">Step ${num}</span><h4>${title}</h4><p class="muted">${copy}</p></div>`)
+        .join("")}
+    </div>
+  `;
+
+  sidePanel.innerHTML = `
+    ${panelHeader("Quick start", "3-minute demo path", "Use this sequence when showing SafeDhaan to a miller or investor.")}
+    <button class="chip full-width" data-jump="dashboard">1. Open command center</button>
+    <button class="chip full-width" data-jump="verification">2. Show buyer score</button>
+    <button class="chip full-width" data-jump="escrow">3. Lock escrow</button>
+    <button class="chip full-width" data-jump="logistics">4. Validate delivery</button>
+    <button class="chip full-width" data-jump="disputes">5. Resolve dispute</button>
+    <button class="primary-action full" id="restartTour">${icons.book} Restart Tour</button>
+    <div class="section-title">FAQ</div>
+    <div class="faq-list">
+      <details open><summary>Can this run free?</summary><p>Yes. The demo is static and can run on GitHub Pages without paid services.</p></details>
+      <details><summary>Is real money moving?</summary><p>No. Escrow is simulated until Cashfree or Razorpay sandbox keys are connected.</p></details>
+      <details><summary>Can real contacts be stored here?</summary><p>For public demos, keep contacts masked. Use a secure backend before storing real KYC or bank data.</p></details>
+    </div>
+  `;
+
+  sidePanel.querySelectorAll("[data-jump]").forEach((button) => {
+    button.addEventListener("click", () => setScreen(button.dataset.jump));
+  });
+  sidePanel.querySelector("#restartTour").addEventListener("click", () => showOnboarding(true));
+}
+
+function renderTrust() {
+  mainPanel.innerHTML = `
+    ${panelHeader("Trust kit", "Market-ready credibility layer", "These are the promises SafeDhaan must communicate clearly before people trust it with high-value rice trades.")}
+    <div class="trust-grid">
+      ${[
+        ["Escrow-first", "No dispatch before buyer funds are locked with a payment partner."],
+        ["Verified buyers", "Buyer score combines KYC, GST filing behavior, bank status, and platform history."],
+        ["Neutral delivery proof", "GPS plus camera-only geo proof reduces false delivery claims."],
+        ["Lab-backed disputes", "NABL-style lab reports decide quality disputes instead of pressure or guesswork."],
+        ["Audit trail", "Every important action creates a timestamped record."],
+        ["Privacy discipline", "Secrets, bank details, KYC files, and real contacts stay out of public code."],
+      ]
+        .map(([title, copy]) => `<article class="guide-card"><h4>${title}</h4><p class="muted">${copy}</p></article>`)
+        .join("")}
+    </div>
+    <div class="section-title">Public pilot promise</div>
+    <div class="document-preview">
+      <strong>SafeDhaan protects rice trades before shipment.</strong>
+      <span>Buyers are checked, funds are locked, trucks are tracked, and quality disputes follow a documented lab process.</span>
+      <span>Pilot version is for workflow validation. Real payments require licensed escrow/payment integration before live trade use.</span>
+    </div>
+  `;
+
+  sidePanel.innerHTML = `
+    ${panelHeader("Readiness score", "Market checklist", "The app is ready for public demo and pilot conversations, not live financial settlement yet.")}
+    <div class="status-row"><span>Public demo</span><strong class="ok-text">Ready</strong></div>
+    <div class="status-row"><span>Mobile install</span><strong class="ok-text">Ready</strong></div>
+    <div class="status-row"><span>Offline field demo</span><strong class="ok-text">Ready</strong></div>
+    <div class="status-row"><span>Real escrow</span><strong class="bad-text">Missing</strong></div>
+    <div class="status-row"><span>Secure backend</span><strong class="bad-text">Missing</strong></div>
+    <div class="status-row"><span>Legal policy set</span><strong class="bad-text">Missing</strong></div>
+    <div class="section-title">Founder note</div>
+    <div class="script-box">Do not promise real payment protection until the escrow partner, legal terms, and backend audit controls are live.</div>
+  `;
+}
+
 function renderOps() {
   const order = selectedOrder();
   const checklist = [
@@ -908,6 +1046,8 @@ function renderScreen() {
     disputes: renderDisputes,
     tools: renderTools,
     pilot: renderPilot,
+    guide: renderGuide,
+    trust: renderTrust,
     ops: renderOps,
   };
   renderers[state.screen]();
@@ -987,3 +1127,4 @@ populateBuyerOptions();
 renderIcons();
 updateFormTotal();
 render();
+showOnboarding();

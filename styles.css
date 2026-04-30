@@ -327,7 +327,10 @@ button {
 .risk-list,
 .buyer-list,
 .dispute-card,
-.stepper {
+.stepper,
+.guide-grid,
+.trust-grid,
+.faq-list {
   display: grid;
   gap: 12px;
 }
@@ -429,10 +432,25 @@ button {
 
 .buyer-card,
 .dispute-card,
-.step {
+.step,
+.guide-card {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 14px;
+}
+
+.guide-grid,
+.trust-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+
+.guide-card h4 {
+  margin: 8px 0;
+}
+
+.guide-card p {
+  line-height: 1.5;
 }
 
 .score-ring {
@@ -654,6 +672,100 @@ button {
   border-bottom: 0;
 }
 
+.faq-list details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  padding: 12px;
+}
+
+.faq-list summary {
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.faq-list p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(10, 16, 14, 0.58);
+  z-index: 30;
+}
+
+.tour-card {
+  width: min(680px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.tour-card h2 {
+  margin: 8px 0;
+  font-size: clamp(28px, 5vw, 46px);
+  line-height: 1;
+}
+
+.tour-card p,
+.tour-warning {
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.tour-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.tour-grid div {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  padding: 12px;
+}
+
+.tour-grid strong,
+.tour-grid span {
+  display: block;
+}
+
+.tour-grid strong {
+  color: var(--brand-strong);
+  font-size: 24px;
+}
+
+.tour-grid span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.tour-warning {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--amber) 12%, var(--surface));
+  padding: 12px;
+}
+
+.tour-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
 @media print {
   .sidebar,
   .topbar,
@@ -746,7 +858,10 @@ button {
   .metric-grid,
   .action-grid,
   .tool-form,
-  .tool-form.compact {
+  .tool-form.compact,
+  .guide-grid,
+  .trust-grid,
+  .tour-grid {
     grid-template-columns: 1fr;
   }
 
