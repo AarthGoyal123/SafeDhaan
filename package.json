@@ -1,0 +1,10 @@
+{
+  "name": "safedhaan-prototype",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Deployable working prototype for SafeDhaan rice trade escrow, logistics, and dispute flows.",
+  "scripts": {
+    "start": "python -m http.server 4173",
+    "check": "node --check app.js"
+  }
+}
