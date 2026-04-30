@@ -5,6 +5,7 @@
   "description": "Deployable working prototype for SafeDhaan rice trade escrow, logistics, and dispute flows.",
   "scripts": {
     "start": "python -m http.server 4173",
-    "check": "node --check app.js"
+    "api": "node backend/server.js",
+    "check": "node --check app.js && node --check backend/server.js && node scripts/security-check.js"
   }
 }
