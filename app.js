@@ -1,55 +1,152 @@
+const money = new Intl.NumberFormat("en-IN", {
+  maximumFractionDigits: 0,
+});
+
 const icons = {
   dashboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="15" width="7" height="6" rx="1"/></svg>`,
   shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-5"/></svg>`,
   lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
   truck: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 17H6V5h11v12h-2"/><path d="M17 8h3l2 4v5h-2"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg>`,
   scale: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m16 16 3-8 3 8c-.9 1.3-5.1 1.3-6 0Z"/><path d="m2 16 3-8 3 8c-.9 1.3-5.1 1.3-6 0Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 8h18"/></svg>`,
+  ops: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V22a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H2a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 1 1 6.2 4l.1.1a1.7 1.7 0 0 0 1.9.3h.1A1.7 1.7 0 0 0 10 2.8V2a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 1 1 19.8 6l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1A1.7 1.7 0 0 0 21.2 10H22a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>`,
   plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`,
   theme: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 7.5A9 9 0 1 1 12 3Z"/></svg>`,
   close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
 };
 
 const screens = [
-  { id: "dashboard", label: "Miller Dashboard", icon: "dashboard" },
-  { id: "verification", label: "Buyer Verification", icon: "shield" },
-  { id: "escrow", label: "Escrow Flow", icon: "lock" },
-  { id: "logistics", label: "GPS Tracking", icon: "truck" },
+  { id: "dashboard", label: "Command Center", icon: "dashboard" },
+  { id: "verification", label: "Verification", icon: "shield" },
+  { id: "escrow", label: "Escrow", icon: "lock" },
+  { id: "logistics", label: "Logistics", icon: "truck" },
   { id: "disputes", label: "Disputes", icon: "scale" },
+  { id: "ops", label: "Ops & Edge Cases", icon: "ops" },
 ];
 
-const orders = [
+const buyers = [
   {
-    buyer: "Ramesh Traders Pvt Ltd",
-    grade: "1121 Basmati Steam",
+    id: "buyer-ramesh",
+    name: "Ramesh Traders Pvt Ltd",
     score: 742,
-    amount: "₹16.5L",
-    quantity: "30 tonnes",
-    status: "Funds locked",
-    tone: "green",
+    gst: "active",
+    pan: "verified",
+    bank: "verified",
+    filings: 12,
+    orders: 87,
+    disputes: 1,
+    limit: 3500000,
   },
   {
-    buyer: "Delhi Premium Exports",
-    grade: "Pusa Basmati Raw",
+    id: "buyer-delhi",
+    name: "Delhi Premium Exports",
     score: 681,
-    amount: "₹8.4L",
-    quantity: "14 tonnes",
-    status: "Awaiting escrow",
-    tone: "amber",
+    gst: "active",
+    pan: "verified",
+    bank: "verified",
+    filings: 11,
+    orders: 8,
+    disputes: 0,
+    limit: 1200000,
   },
   {
-    buyer: "KR Agro Wholesale",
-    grade: "PR-11 Sella",
+    id: "buyer-kr",
+    name: "KR Agro Wholesale",
     score: 818,
-    amount: "₹22.0L",
-    quantity: "40 tonnes",
-    status: "In transit",
-    tone: "blue",
+    gst: "active",
+    pan: "verified",
+    bank: "verified",
+    filings: 12,
+    orders: 152,
+    disputes: 0,
+    limit: 6000000,
+  },
+  {
+    id: "buyer-new",
+    name: "Fresh Buyer Onboarding",
+    score: 498,
+    gst: "active",
+    pan: "pending",
+    bank: "pending",
+    filings: 3,
+    orders: 0,
+    disputes: 0,
+    limit: 500000,
   },
 ];
 
-const state = {
-  screen: "dashboard",
-};
+const seedOrders = [
+  {
+    id: "SD-260430-001",
+    buyerId: "buyer-ramesh",
+    miller: "Vijay Rice Mill",
+    grade: "1121 Basmati Steam",
+    quantity: 30,
+    price: 55000,
+    status: "escrow_locked",
+    escrow: "locked",
+    gps: "assigned",
+    dispute: "none",
+    payout: "blocked_until_delivery",
+    eta: "3 hr 20 min",
+    deliveryDistance: 0,
+    photoSource: "camera",
+    sealedBags: true,
+    lab: "none",
+    createdAt: "2026-04-30 10:12",
+    audit: [
+      "Order accepted by miller",
+      "Buyer funds locked with escrow partner",
+      "Dispatch enabled after escrow confirmation",
+    ],
+  },
+  {
+    id: "SD-260430-002",
+    buyerId: "buyer-delhi",
+    miller: "Karnal Agro Mills",
+    grade: "Pusa Basmati Raw",
+    quantity: 14,
+    price: 60000,
+    status: "awaiting_escrow",
+    escrow: "awaiting",
+    gps: "not_started",
+    dispute: "none",
+    payout: "blocked_no_escrow",
+    eta: "not scheduled",
+    deliveryDistance: null,
+    photoSource: "none",
+    sealedBags: true,
+    lab: "none",
+    createdAt: "2026-04-30 11:45",
+    audit: ["Order created", "Awaiting buyer escrow deposit"],
+  },
+  {
+    id: "SD-260430-003",
+    buyerId: "buyer-kr",
+    miller: "Sharma Sortex Foods",
+    grade: "PR-11 Sella",
+    quantity: 40,
+    price: 55000,
+    status: "in_dispute",
+    escrow: "frozen",
+    gps: "delivered",
+    dispute: "quality",
+    payout: "frozen_for_lab",
+    eta: "delivered",
+    deliveryDistance: 78,
+    photoSource: "camera",
+    sealedBags: true,
+    lab: "pending",
+    createdAt: "2026-04-29 16:05",
+    audit: [
+      "Escrow locked",
+      "Delivery confirmed by GPS and geo photo",
+      "Buyer raised quality dispute inside 24 hours",
+      "Escrow frozen for NABL lab result",
+    ],
+  },
+];
+
+const state = loadState();
 
 const navList = document.querySelector("#navList");
 const mainPanel = document.querySelector("#mainPanel");
@@ -58,8 +155,56 @@ const screenTitle = document.querySelector("#screenTitle");
 const modal = document.querySelector("#orderModal");
 const form = document.querySelector("#orderForm");
 
-function rupeeLakh(value) {
-  return `₹${(value / 100000).toFixed(2)} lakh`;
+function loadState() {
+  const saved = localStorage.getItem("safedhaan-state-v2");
+  if (saved) {
+    return JSON.parse(saved);
+  }
+  return {
+    screen: "dashboard",
+    role: "miller",
+    orders: structuredClone(seedOrders),
+    selectedOrderId: seedOrders[0].id,
+    alerts: [],
+  };
+}
+
+function saveState() {
+  localStorage.setItem("safedhaan-state-v2", JSON.stringify(state));
+}
+
+function formatInr(value) {
+  return `INR ${money.format(value)}`;
+}
+
+function formatLakh(value) {
+  return `INR ${(value / 100000).toFixed(value >= 1000000 ? 1 : 2)}L`;
+}
+
+function orderAmount(order) {
+  return order.quantity * order.price;
+}
+
+function buyerFor(order) {
+  return buyers.find((buyer) => buyer.id === order.buyerId);
+}
+
+function selectedOrder() {
+  return state.orders.find((order) => order.id === state.selectedOrderId) || state.orders[0];
+}
+
+function addAudit(order, message) {
+  order.audit.unshift(`${new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })} - ${message}`);
+  saveState();
+}
+
+function showToast(message) {
+  document.querySelector(".toast")?.remove();
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.textContent = message;
+  document.body.append(toast);
+  setTimeout(() => toast.remove(), 3600);
 }
 
 function renderIcons(root = document) {
@@ -68,12 +213,51 @@ function renderIcons(root = document) {
   });
 }
 
-function setScreen(screen) {
-  state.screen = screen;
-  const selected = screens.find((item) => item.id === screen);
-  screenTitle.textContent = selected.label;
-  renderNav();
-  renderScreen();
+function panelHeader(eyebrow, title, copy, action = "") {
+  return `
+    <div class="panel-header">
+      <div>
+        <span class="eyebrow">${eyebrow}</span>
+        <h3>${title}</h3>
+        <div class="muted">${copy}</div>
+      </div>
+      ${action}
+    </div>
+  `;
+}
+
+function statusTone(order) {
+  if (order.status === "released") return "green";
+  if (order.status === "in_dispute" || order.status === "blocked") return "red";
+  if (order.status === "awaiting_escrow") return "amber";
+  return "blue";
+}
+
+function statusLabel(order) {
+  const labels = {
+    awaiting_escrow: "Awaiting escrow",
+    escrow_locked: "Funds locked",
+    in_transit: "In transit",
+    delivered: "Delivered",
+    in_dispute: "Dispute active",
+    released: "Payout released",
+    blocked: "Blocked by risk rule",
+    cancelled: "Cancelled",
+  };
+  return labels[order.status] || order.status;
+}
+
+function edgeWarnings(order) {
+  const buyer = buyerFor(order);
+  const warnings = [];
+  if (orderAmount(order) > buyer.limit) warnings.push("Buyer order value exceeds score-based limit");
+  if (buyer.bank !== "verified") warnings.push("Bank verification incomplete");
+  if (buyer.pan !== "verified") warnings.push("PAN verification incomplete");
+  if (order.escrow !== "locked" && order.escrow !== "frozen" && order.status !== "released") warnings.push("Dispatch blocked until escrow is locked");
+  if (order.photoSource === "gallery") warnings.push("Delivery proof rejected because gallery upload is not allowed");
+  if (order.deliveryDistance > 200) warnings.push("Geo photo is outside 200 m warehouse geofence");
+  if (order.dispute !== "none" && !order.sealedBags) warnings.push("Buyer opened all bags before lab sampling; dispute favors miller");
+  return warnings;
 }
 
 function renderNav() {
@@ -93,78 +277,132 @@ function renderNav() {
   });
 }
 
-function panelHeader(eyebrow, title, copy, action = "") {
+function renderRoleSwitcher() {
   return `
-    <div class="panel-header">
-      <div>
-        <span class="eyebrow">${eyebrow}</span>
-        <h3>${title}</h3>
-        <div class="muted">${copy}</div>
-      </div>
-      ${action}
+    <div class="segmented" aria-label="Role switcher">
+      ${["miller", "buyer", "ops"]
+        .map((role) => `<button class="${state.role === role ? "active" : ""}" data-role="${role}">${role}</button>`)
+        .join("")}
     </div>
   `;
 }
 
+function setScreen(screen) {
+  state.screen = screen;
+  saveState();
+  render();
+}
+
+function setRole(role) {
+  state.role = role;
+  saveState();
+  render();
+}
+
+function render() {
+  const selected = screens.find((item) => item.id === state.screen);
+  screenTitle.textContent = selected.label;
+  renderNav();
+  renderScreen();
+  renderIcons();
+  document.querySelectorAll("[data-role]").forEach((button) => {
+    button.addEventListener("click", () => setRole(button.dataset.role));
+  });
+}
+
+function renderOrderRows() {
+  return state.orders
+    .map((order) => {
+      const buyer = buyerFor(order);
+      return `
+        <article class="order-row ${state.selectedOrderId === order.id ? "selected" : ""}">
+          <div>
+            <h4>${order.id} - ${buyer.name}</h4>
+            <div class="muted">${order.grade} | ${order.quantity} tonnes | score ${buyer.score}/900</div>
+          </div>
+          <div class="order-actions">
+            <span class="chip ${statusTone(order)}">${statusLabel(order)}</span>
+            <span class="chip">${formatLakh(orderAmount(order))}</span>
+            <button class="chip" data-select-order="${order.id}">Open</button>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function wireOrderSelectors() {
+  document.querySelectorAll("[data-select-order]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.selectedOrderId = button.dataset.selectOrder;
+      saveState();
+      render();
+    });
+  });
+}
+
 function renderDashboard() {
+  const activeValue = state.orders.reduce((sum, order) => (order.status !== "released" && order.status !== "cancelled" ? sum + orderAmount(order) : sum), 0);
+  const risky = state.orders.filter((order) => edgeWarnings(order).length).length;
+  const selected = selectedOrder();
+  const warnings = edgeWarnings(selected);
+
   mainPanel.innerHTML = `
-    ${panelHeader("Today", "Incoming protected orders", "Miller sees verified demand and ships only after escrow turns green.")}
+    ${panelHeader("Live pilot", "End-to-end transaction command center", "Create orders, enforce escrow, validate GPS proof, freeze disputes, and release payouts from one working model.", renderRoleSwitcher())}
     <div class="stats-grid">
-      <div class="stat"><strong>₹46.9L</strong><span>open order value</span></div>
-      <div class="stat"><strong>3</strong><span>orders needing action</span></div>
-      <div class="stat"><strong>4 days</strong><span>average collection time</span></div>
+      <div class="stat"><strong>${formatLakh(activeValue)}</strong><span>active order value</span></div>
+      <div class="stat"><strong>${state.orders.length}</strong><span>transactions in model</span></div>
+      <div class="stat"><strong>${risky}</strong><span>orders with risk flags</span></div>
     </div>
-    <div class="order-list">
-      ${orders
-        .map(
-          (order) => `
-            <article class="order-row">
-              <div>
-                <h4>${order.buyer}</h4>
-                <div class="muted">${order.grade} · ${order.quantity} · Buyer score ${order.score}/900</div>
-              </div>
-              <div class="order-actions">
-                <span class="chip ${order.tone}">${order.status}</span>
-                <span class="chip">${order.amount}</span>
-                <button class="chip">Review</button>
-              </div>
-            </article>
-          `,
-        )
-        .join("")}
-    </div>
+    <div class="order-list">${renderOrderRows()}</div>
   `;
 
   sidePanel.innerHTML = `
-    ${panelHeader("Safety net", "Order release checklist", "Every step creates evidence before payout.")}
-    <div class="status-row"><span>GST and PAN verified</span><strong>Done</strong></div>
-    <div class="status-row"><span>Escrow deposit received</span><strong>₹16.5L</strong></div>
-    <div class="status-row"><span>GPS link shared</span><strong>Live</strong></div>
-    <div class="status-row"><span>Dispute window</span><strong>24 hr</strong></div>
-    <div class="progress-track" aria-label="Order completion"><div class="progress-fill" style="width: 72%"></div></div>
+    ${panelHeader("Selected order", selected.id, `${buyerFor(selected).name} | ${statusLabel(selected)}`)}
+    <div class="status-row"><span>Escrow</span><strong>${selected.escrow}</strong></div>
+    <div class="status-row"><span>GPS</span><strong>${selected.gps}</strong></div>
+    <div class="status-row"><span>Dispute</span><strong>${selected.dispute}</strong></div>
+    <div class="status-row"><span>Payout</span><strong>${selected.payout}</strong></div>
+    <div class="progress-track" aria-label="Order safety completion"><div class="progress-fill" style="width:${orderProgress(selected)}%"></div></div>
+    <div class="section-title">Risk checks</div>
+    ${
+      warnings.length
+        ? warnings.map((warning) => `<div class="alert-row">${warning}</div>`).join("")
+        : `<div class="alert-row good">No blocking risk checks for this state.</div>`
+    }
   `;
+
+  wireOrderSelectors();
+}
+
+function orderProgress(order) {
+  const points = [
+    buyerFor(order).score >= 650,
+    order.escrow === "locked" || order.escrow === "frozen",
+    order.gps === "assigned" || order.gps === "in_transit" || order.gps === "delivered",
+    order.status === "delivered" || order.status === "released" || order.status === "in_dispute",
+    order.status === "released",
+  ];
+  return Math.round((points.filter(Boolean).length / points.length) * 100);
 }
 
 function renderVerification() {
   mainPanel.innerHTML = `
-    ${panelHeader("Verification engine", "Trade-specific buyer score", "SafeDhaan scores buyers with documents, GST behavior, bank checks, and platform history.")}
+    ${panelHeader("Verification engine", "Buyer onboarding and trade limits", "This model blocks risky buyers from large trades until KYC, bank checks, and history justify the order size.", renderRoleSwitcher())}
     <div class="buyer-list">
-      ${[
-        ["Ramesh Traders Pvt Ltd", 742, "87 completed orders · average payment 6 days"],
-        ["Delhi Premium Exports", 681, "New to Karnal route · GST filed 11/12 months"],
-        ["KR Agro Wholesale", 818, "152 completed orders · no active disputes"],
-      ]
+      ${buyers
         .map(
-          ([name, score, note]) => `
+          (buyer) => `
           <article class="buyer-card">
             <div>
-              <h4>${name}</h4>
-              <p class="muted">${note}</p>
-              <span class="chip green">GST active</span>
-              <span class="chip green">PAN verified</span>
-              <span class="chip blue">Bank confirmed</span>
+              <h4>${buyer.name}</h4>
+              <p class="muted">${buyer.orders} completed orders | GST filings ${buyer.filings}/12 | ${buyer.disputes} dispute(s)</p>
+              <span class="chip ${buyer.gst === "active" ? "green" : "red"}">GST ${buyer.gst}</span>
+              <span class="chip ${buyer.pan === "verified" ? "green" : "amber"}">PAN ${buyer.pan}</span>
+              <span class="chip ${buyer.bank === "verified" ? "green" : "amber"}">Bank ${buyer.bank}</span>
+              <span class="chip blue">Limit ${formatLakh(buyer.limit)}</span>
             </div>
-            <div class="score-ring" style="--score:${Math.round((score / 900) * 100)}"><span>${score}</span></div>
+            <div class="score-ring" style="--score:${Math.round((buyer.score / 900) * 100)}"><span>${buyer.score}</span></div>
           </article>
         `,
         )
@@ -173,107 +411,282 @@ function renderVerification() {
   `;
 
   sidePanel.innerHTML = `
-    ${panelHeader("Score model", "What affects limits", "New buyers can trade, but start with smaller order caps.")}
-    <div class="risk-list">
-      <div class="risk-row"><span>GST filing regularity</span><strong>300 pts</strong></div>
-      <div class="risk-row"><span>Platform payment history</span><strong>400 pts</strong></div>
-      <div class="risk-row"><span>Document completeness</span><strong>100 pts</strong></div>
-      <div class="risk-row"><span>Years in business</span><strong>100 pts</strong></div>
-    </div>
+    ${panelHeader("Rules", "Score-based safeguards", "Edge cases are handled before the miller ships.")}
+    <div class="status-row"><span>New buyer cap</span><strong>INR 5L</strong></div>
+    <div class="status-row"><span>Minimum safe score</span><strong>650</strong></div>
+    <div class="status-row"><span>Escrow requirement</span><strong>Always</strong></div>
+    <div class="status-row"><span>Pending KYC</span><strong>Blocks high value</strong></div>
+    <button class="primary-action full" data-simulate="verify-new">${icons.shield} Complete New Buyer KYC</button>
   `;
+  sidePanel.querySelector("[data-simulate='verify-new']").addEventListener("click", () => {
+    const buyer = buyers.find((item) => item.id === "buyer-new");
+    buyer.pan = "verified";
+    buyer.bank = "verified";
+    buyer.score = 612;
+    buyer.limit = 900000;
+    showToast("Demo KYC completed. New buyer limit increased, but escrow remains mandatory.");
+    renderVerification();
+  });
 }
 
 function renderEscrow() {
+  const order = selectedOrder();
   mainPanel.innerHTML = `
-    ${panelHeader("Escrow system", "No deposit, no dispatch", "The miller gets a green shipment signal only after buyer funds are locked.")}
+    ${panelHeader("Escrow state machine", "Funds move only through explicit triggers", "The prototype enforces no-dispatch-before-deposit, frozen disputes, refunds, and final payout release.", renderRoleSwitcher())}
     <div class="stepper">
       ${[
-        ["1", "Buyer places order", "30 tonnes @ ₹55,000 per tonne."],
-        ["2", "Miller accepts", "Buyer score and specs are reviewed before acceptance."],
-        ["3", "Funds locked", "₹16.5 lakh plus fee lands in escrow partner trust account."],
-        ["4", "Shipment enabled", "Dispatch note and GPS trip are generated."],
-        ["5", "Auto-release", "Funds release after delivery plus 24-hour dispute window."],
+        ["Order accepted", "Buyer, specs, quantity, and price are locked into the digital contract."],
+        ["Escrow requested", "Buyer must deposit full order value plus platform fee."],
+        ["Funds locked", "Miller receives green signal and can dispatch."],
+        ["Delivery confirmed", "GPS and camera proof start the 24-hour dispute window."],
+        ["Release or freeze", "No dispute releases payout; dispute freezes escrow for lab outcome."],
       ]
-        .map(
-          ([num, title, copy]) => `
-          <div class="step">
-            <span class="chip green">Step ${num}</span>
-            <h4>${title}</h4>
-            <p class="muted">${copy}</p>
-          </div>
-        `,
-        )
+        .map((step, index) => `<div class="step"><span class="chip green">Step ${index + 1}</span><h4>${step[0]}</h4><p class="muted">${step[1]}</p></div>`)
         .join("")}
     </div>
   `;
 
   sidePanel.innerHTML = `
-    ${panelHeader("Live escrow", "Ramesh Traders order", "A prototype of the payment state a miller would trust.")}
-    <div class="metric-grid">
-      <div class="metric-card"><strong>₹16.5L</strong><span>locked</span></div>
-      <div class="metric-card"><strong>0.5%</strong><span>fee</span></div>
-      <div class="metric-card"><strong>2 hr</strong><span>release ETA</span></div>
+    ${panelHeader("Escrow controls", order.id, `${formatInr(orderAmount(order))} total order value`)}
+    <div class="status-row"><span>Current status</span><strong>${statusLabel(order)}</strong></div>
+    <div class="status-row"><span>Escrow state</span><strong>${order.escrow}</strong></div>
+    <div class="action-grid">
+      <button class="chip green" data-action="lock-escrow">Lock escrow</button>
+      <button class="chip blue" data-action="release">Release payout</button>
+      <button class="chip amber" data-action="refund">Refund buyer</button>
+      <button class="chip red" data-action="cancel">Cancel stale order</button>
     </div>
-    <button class="primary-action full" id="simulateRelease">${icons.lock} Simulate Release</button>
   `;
-  sidePanel.querySelector("#simulateRelease").addEventListener("click", () => showToast("Escrow released to miller account. Transaction fee retained by SafeDhaan."));
+  wireOrderActions(order);
+}
+
+function wireOrderActions(order) {
+  sidePanel.querySelectorAll("[data-action]").forEach((button) => {
+    button.addEventListener("click", () => runOrderAction(order, button.dataset.action));
+  });
+}
+
+function runOrderAction(order, action) {
+  if (action === "lock-escrow") {
+    if (order.status === "released" || order.status === "cancelled") return showToast("Closed orders cannot be changed.");
+    order.escrow = "locked";
+    order.status = order.gps === "delivered" ? "delivered" : "escrow_locked";
+    order.payout = "blocked_until_delivery";
+    addAudit(order, "Escrow locked by buyer deposit");
+    showToast("Escrow locked. Dispatch is now enabled.");
+  }
+
+  if (action === "release") {
+    if (order.escrow !== "locked" && order.escrow !== "frozen") return showToast("Cannot release payout without locked escrow.");
+    if (order.dispute !== "none" && order.lab === "pending") return showToast("Cannot release while lab report is pending.");
+    order.status = "released";
+    order.escrow = "released";
+    order.payout = "released_to_miller";
+    addAudit(order, "Payout released to miller");
+    showToast("Payout released to miller account.");
+  }
+
+  if (action === "refund") {
+    if (order.status === "released") return showToast("Released payouts cannot be refunded in the prototype.");
+    order.status = "cancelled";
+    order.escrow = "refunded";
+    order.payout = "refunded_to_buyer";
+    addAudit(order, "Escrow refunded to buyer");
+    showToast("Escrow refunded and order closed.");
+  }
+
+  if (action === "cancel") {
+    if (order.escrow === "locked" || order.escrow === "frozen") return showToast("Locked funds require refund, release, or dispute decision.");
+    order.status = "cancelled";
+    order.payout = "closed_without_shipment";
+    addAudit(order, "Order cancelled before shipment");
+    showToast("Order cancelled before shipment. Miller had no exposure.");
+  }
+  saveState();
+  render();
 }
 
 function renderLogistics() {
+  const order = selectedOrder();
   mainPanel.innerHTML = `
-    ${panelHeader("GPS delivery proof", "Trip HY26-1121 is live", "Buyer and miller share a neutral logistics trail with geo-tagged unloading proof.")}
+    ${panelHeader("GPS and proof of delivery", "Delivery validation prevents false claims", "The driver must use camera capture inside the buyer warehouse geofence. Gallery uploads and wrong-location photos are rejected.", renderRoleSwitcher())}
     <div class="timeline">
       ${[
-        ["Truck assigned", "HR-45-8872 · BlackBuck partner · driver Karan"],
-        ["Loaded at mill", "30 tonnes sealed bags photographed at Karnal"],
-        ["In transit", "Passing Panipat · ETA 3 hr 20 min"],
-        ["Delivery proof pending", "Driver must capture warehouse gate photo inside 200 m radius"],
+        ["Truck assigned", "Vehicle HR-45-8872 | driver Karan | GPS link issued"],
+        ["Loaded at mill", "Sealed bag photos attached to order evidence"],
+        ["In transit", `ETA ${order.eta}`],
+        ["Delivery proof", `Distance from warehouse: ${order.deliveryDistance ?? "not captured"} m | source: ${order.photoSource}`],
       ]
-        .map(
-          ([title, copy]) => `
-          <div class="timeline-item">
-            <div class="timeline-dot"></div>
-            <div><h4>${title}</h4><div class="muted">${copy}</div></div>
-          </div>
-        `,
-        )
+        .map((item) => `<div class="timeline-item"><div class="timeline-dot"></div><div><h4>${item[0]}</h4><div class="muted">${item[1]}</div></div></div>`)
         .join("")}
     </div>
   `;
 
   sidePanel.innerHTML = `
-    ${panelHeader("Route guardrails", "Fraud checks", "The driver app blocks gallery uploads and validates timestamp plus location.")}
-    <div class="status-row"><span>Warehouse geofence</span><strong>200 m</strong></div>
-    <div class="status-row"><span>Photo source</span><strong>Camera only</strong></div>
-    <div class="status-row"><span>Random audit calls</span><strong>5%</strong></div>
-    <div class="status-row"><span>Transit status</span><strong>On time</strong></div>
+    ${panelHeader("Driver app simulator", order.id, "Try valid and invalid proof states.")}
+    <div class="action-grid">
+      <button class="chip blue" data-logistics="dispatch">Dispatch truck</button>
+      <button class="chip green" data-logistics="valid-photo">Valid delivery photo</button>
+      <button class="chip red" data-logistics="gallery-photo">Gallery upload</button>
+      <button class="chip red" data-logistics="wrong-location">Wrong location</button>
+    </div>
+    <div class="section-title">Validation result</div>
+    ${edgeWarnings(order).map((warning) => `<div class="alert-row">${warning}</div>`).join("") || `<div class="alert-row good">Delivery proof can be accepted.</div>`}
   `;
+  sidePanel.querySelectorAll("[data-logistics]").forEach((button) => {
+    button.addEventListener("click", () => runLogisticsAction(order, button.dataset.logistics));
+  });
+}
+
+function runLogisticsAction(order, action) {
+  if (action === "dispatch") {
+    if (order.escrow !== "locked") return showToast("Dispatch blocked: escrow is not locked.");
+    order.status = "in_transit";
+    order.gps = "in_transit";
+    order.eta = "3 hr 20 min";
+    addAudit(order, "Truck dispatched after escrow confirmation");
+    showToast("Truck dispatched with GPS tracking.");
+  }
+  if (action === "valid-photo") {
+    order.gps = "delivered";
+    order.status = order.dispute === "none" ? "delivered" : "in_dispute";
+    order.deliveryDistance = 78;
+    order.photoSource = "camera";
+    order.payout = order.dispute === "none" ? "ready_after_24h_window" : "frozen_for_lab";
+    addAudit(order, "Delivery accepted by GPS geofence and camera proof");
+    showToast("Valid delivery proof accepted. 24-hour dispute window started.");
+  }
+  if (action === "gallery-photo") {
+    order.deliveryDistance = 78;
+    order.photoSource = "gallery";
+    order.status = "blocked";
+    order.payout = "blocked_invalid_delivery_proof";
+    addAudit(order, "Delivery proof rejected due to gallery upload");
+    showToast("Rejected: driver must capture photo inside SafeDhaan app.");
+  }
+  if (action === "wrong-location") {
+    order.deliveryDistance = 780;
+    order.photoSource = "camera";
+    order.status = "blocked";
+    order.payout = "blocked_wrong_location";
+    addAudit(order, "Delivery proof rejected due to warehouse geofence mismatch");
+    showToast("Rejected: geo-tag is outside the 200 m warehouse geofence.");
+  }
+  saveState();
+  render();
 }
 
 function renderDisputes() {
+  const order = selectedOrder();
   mainPanel.innerHTML = `
-    ${panelHeader("Quality dispute workflow", "Resolve in days, not years", "Buyer complaints become structured lab cases tied to original order specs.")}
+    ${panelHeader("Dispute resolution", "Lab-backed quality workflow", "Quality disputes freeze escrow, preserve evidence, and apply clear payout rules from the business plan.", renderRoleSwitcher())}
     <div class="dispute-card">
-      <span class="chip amber">Open sample request</span>
-      <h4>Buyer claims broken grains above 4%</h4>
-      <p class="muted">Miller rejected deduction. NABL lab dispatch is due within 24 hours. Escrow stays frozen until report upload.</p>
-      <div class="order-actions">
-        <button class="chip green" id="labPass">Lab: Spec met</button>
-        <button class="chip red" id="labFail">Lab: Major deviation</button>
+      <span class="chip ${order.dispute === "none" ? "green" : "amber"}">${order.dispute === "none" ? "No active dispute" : "Dispute active"}</span>
+      <h4>${order.id} quality case</h4>
+      <p class="muted">Broken grain max 4%, moisture max 12%, sealed bags required for lab sample. Lab fee allocation depends on outcome.</p>
+      <div class="action-grid">
+        <button class="chip amber" data-dispute="raise">Raise dispute</button>
+        <button class="chip green" data-dispute="spec-met">Lab: spec met</button>
+        <button class="chip amber" data-dispute="minor">Lab: minor deviation</button>
+        <button class="chip red" data-dispute="major">Lab: major deviation</button>
+        <button class="chip red" data-dispute="destroyed">Evidence destroyed</button>
       </div>
     </div>
   `;
 
   sidePanel.innerHTML = `
-    ${panelHeader("Decision rules", "Escrow outcome", "SafeDhaan applies the report automatically.")}
-    <div class="status-row"><span>Spec met</span><strong>100% release</strong></div>
-    <div class="status-row"><span>Minor deviation</span><strong>90-99%</strong></div>
-    <div class="status-row"><span>Major deviation</span><strong>Deducted</strong></div>
-    <div class="status-row"><span>Evidence destroyed</span><strong>Miller wins</strong></div>
+    ${panelHeader("Outcome", order.id, "Payout logic applied to escrow.")}
+    <div class="status-row"><span>Lab state</span><strong>${order.lab}</strong></div>
+    <div class="status-row"><span>Escrow</span><strong>${order.escrow}</strong></div>
+    <div class="status-row"><span>Payout state</span><strong>${order.payout}</strong></div>
+    <div class="section-title">Latest audit</div>
+    <div class="audit-list">${order.audit.slice(0, 6).map((item) => `<div>${item}</div>`).join("")}</div>
+  `;
+  mainPanel.querySelectorAll("[data-dispute]").forEach((button) => {
+    button.addEventListener("click", () => runDisputeAction(order, button.dataset.dispute));
+  });
+}
+
+function runDisputeAction(order, action) {
+  if (action === "raise") {
+    if (order.gps !== "delivered") return showToast("Buyer can raise quality dispute only after delivery proof is accepted.");
+    order.dispute = "quality";
+    order.status = "in_dispute";
+    order.escrow = "frozen";
+    order.lab = "pending";
+    order.payout = "frozen_for_lab";
+    addAudit(order, "Buyer raised quality dispute within 24-hour window");
+    showToast("Dispute raised. Escrow frozen and lab case opened.");
+  }
+  if (action === "spec-met") {
+    order.dispute = "resolved";
+    order.lab = "spec_met";
+    order.status = "released";
+    order.escrow = "released";
+    order.payout = "100_percent_released_to_miller";
+    addAudit(order, "Lab confirmed specs met; buyer pays lab fee");
+    showToast("Spec met. Full payout released to miller.");
+  }
+  if (action === "minor") {
+    order.dispute = "resolved";
+    order.lab = "minor_deviation";
+    order.status = "released";
+    order.escrow = "released";
+    order.payout = "95_percent_released_5_percent_refunded";
+    addAudit(order, "Minor deviation; proportional deduction applied");
+    showToast("Minor deviation. 95% released, 5% refunded to buyer.");
+  }
+  if (action === "major") {
+    order.dispute = "resolved";
+    order.lab = "major_deviation";
+    order.status = "released";
+    order.escrow = "released";
+    order.payout = "deduction_applied_by_algorithm";
+    addAudit(order, "Major deviation; deduction and lab fee charged to miller");
+    showToast("Major deviation. Deduction applied before payout.");
+  }
+  if (action === "destroyed") {
+    order.sealedBags = false;
+    order.dispute = "resolved";
+    order.lab = "evidence_destroyed";
+    order.status = "released";
+    order.escrow = "released";
+    order.payout = "released_to_miller_bad_faith_buyer";
+    addAudit(order, "Buyer destroyed sample evidence; dispute resolved for miller");
+    showToast("Evidence destroyed. Escrow released to miller.");
+  }
+  saveState();
+  render();
+}
+
+function renderOps() {
+  const order = selectedOrder();
+  const checklist = [
+    ["No escrow, no dispatch", order.escrow === "locked" || order.escrow === "frozen" || order.status === "cancelled"],
+    ["Buyer limit enforced", orderAmount(order) <= buyerFor(order).limit],
+    ["GPS geofence checked", order.deliveryDistance === null || order.deliveryDistance <= 200],
+    ["Camera-only proof", order.photoSource !== "gallery"],
+    ["Dispute evidence preserved", order.dispute === "none" || order.sealedBags || order.payout.includes("miller")],
+    ["Audit trail retained", order.audit.length > 0],
+  ];
+
+  mainPanel.innerHTML = `
+    ${panelHeader("Operations readiness", "Edge-case control room", "This view makes the hidden business rules visible before deployment.", renderRoleSwitcher())}
+    <div class="order-list">${renderOrderRows()}</div>
+    <div class="section-title">Selected order audit trail</div>
+    <div class="audit-list">${order.audit.map((item) => `<div>${item}</div>`).join("")}</div>
   `;
 
-  mainPanel.querySelector("#labPass").addEventListener("click", () => showToast("Lab report meets order specs. Full escrow released to the miller."));
-  mainPanel.querySelector("#labFail").addEventListener("click", () => showToast("Deviation confirmed. Deduction calculated and balance released."));
+  sidePanel.innerHTML = `
+    ${panelHeader("Deployment checklist", "Working model coverage", "These are the cases the prototype already handles.")}
+    ${checklist.map(([label, pass]) => `<div class="status-row"><span>${label}</span><strong class="${pass ? "ok-text" : "bad-text"}">${pass ? "PASS" : "CHECK"}</strong></div>`).join("")}
+    <button class="primary-action full" id="resetDemo">${icons.ops} Reset Demo Data</button>
+  `;
+  wireOrderSelectors();
+  sidePanel.querySelector("#resetDemo").addEventListener("click", () => {
+    localStorage.removeItem("safedhaan-state-v2");
+    location.reload();
+  });
 }
 
 function renderScreen() {
@@ -283,24 +696,19 @@ function renderScreen() {
     escrow: renderEscrow,
     logistics: renderLogistics,
     disputes: renderDisputes,
+    ops: renderOps,
   };
   renderers[state.screen]();
-  renderIcons();
-}
-
-function showToast(message) {
-  document.querySelector(".toast")?.remove();
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  toast.textContent = message;
-  document.body.append(toast);
-  setTimeout(() => toast.remove(), 3200);
 }
 
 function updateFormTotal() {
   const quantity = Number(form.elements.quantity.value || 0);
   const price = Number(form.elements.price.value || 0);
-  document.querySelector("#formTotal").textContent = rupeeLakh(quantity * price);
+  document.querySelector("#formTotal").textContent = formatInr(quantity * price);
+}
+
+function populateBuyerOptions() {
+  form.elements.buyer.innerHTML = buyers.map((buyer) => `<option value="${buyer.id}">${buyer.name}</option>`).join("");
 }
 
 document.querySelector("#themeToggle").addEventListener("click", () => {
@@ -328,11 +736,42 @@ modal.addEventListener("click", (event) => {
 form.addEventListener("input", updateFormTotal);
 form.addEventListener("submit", (event) => {
   event.preventDefault();
+  const quantity = Number(form.elements.quantity.value || 0);
+  const price = Number(form.elements.price.value || 0);
+  const buyer = buyers.find((item) => item.id === form.elements.buyer.value);
+  const order = {
+    id: `SD-260430-${String(state.orders.length + 1).padStart(3, "0")}`,
+    buyerId: buyer.id,
+    miller: "Pilot Miller",
+    grade: form.elements.grade.value,
+    quantity,
+    price,
+    status: quantity * price > buyer.limit || buyer.bank !== "verified" || buyer.pan !== "verified" ? "blocked" : "awaiting_escrow",
+    escrow: "awaiting",
+    gps: "not_started",
+    dispute: "none",
+    payout: "blocked_no_escrow",
+    eta: "not scheduled",
+    deliveryDistance: null,
+    photoSource: "none",
+    sealedBags: true,
+    lab: "none",
+    createdAt: "2026-04-30",
+    audit: ["Order created from SafeDhaan prototype"],
+  };
+  if (order.status === "blocked") {
+    order.audit.unshift("Risk engine blocked order because buyer limit or KYC rule failed");
+  }
+  state.orders.unshift(order);
+  state.selectedOrderId = order.id;
+  saveState();
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
-  showToast("Escrow request sent. Order stays blocked until buyer deposit is confirmed.");
+  showToast(order.status === "blocked" ? "Order created but blocked by risk engine." : "Escrow request created. Buyer must deposit before dispatch.");
+  render();
 });
 
+populateBuyerOptions();
 renderIcons();
 updateFormTotal();
-setScreen("dashboard");
+render();
