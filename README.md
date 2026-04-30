@@ -16,6 +16,11 @@ SafeDhaan is a deployable working prototype for a B2B rice-trade safety platform
 - Automatic payout, refund, cancellation, and blocked-state handling
 - Persistent browser demo state through `localStorage`
 - Audit trail for every operational action
+- Installable PWA shell with offline cache after first load
+- Miller savings calculator for payment-delay/default-loss comparison
+- Pilot CRM for tracking first mills without paid software
+- Printable/copyable protected order summary for sales and onboarding
+- Hindi sales pitch helper for field visits
 - Mobile-responsive UI and light/dark mode
 - Netlify, Vercel, GitHub Pages, and static-host deployment support
 
@@ -40,6 +45,8 @@ node --check app.js
 ## Deploy
 
 This project is static and has no build step.
+
+The current version costs nothing to run beyond whatever free hosting tier you choose. It does not require paid APIs or a backend yet.
 
 ### Netlify
 
@@ -88,6 +95,8 @@ Production planning has been added under `docs/`:
 No real secrets should be committed to this repository. Use `.env.example` for placeholder names only, and keep real values in local `.env` files or a deployment secret manager.
 
 The repo ignores `.env`, `.env.*`, private keys, credentials folders, and common generated artifacts.
+
+For public demos, use masked phone numbers and sample company names. Keep real buyer, miller, bank, KYC, and payment information outside GitHub until a secure backend and access-control layer are live.
 
 ## Recommended Production Stack
 

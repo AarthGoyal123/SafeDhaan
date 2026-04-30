@@ -6,6 +6,8 @@ The current repo is a static working model. It can be deployed immediately to Ne
 
 No secrets are required for the current prototype.
 
+The current prototype includes an installable PWA manifest and service worker. After the first successful load, core screens can open again from the browser cache for field demos with weak connectivity.
+
 ## Environments
 
 Use four environments:
@@ -35,6 +37,10 @@ Use four environments:
 - Branch: `main`
 - Folder: root
 - `.nojekyll` is included
+
+## Free Deployment Recommendation
+
+For zero cost, use GitHub Pages first. It is enough for demos, pilot conversations, investor links, and mobile PWA install testing. Move to Netlify or Vercel only if you want preview deployments and easier custom-domain workflows.
 
 ## Production Deployment Architecture
 
