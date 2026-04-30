@@ -41,7 +41,23 @@ http://127.0.0.1:4173
 Optional syntax check:
 
 ```powershell
-node --check app.js
+npm run check
+```
+
+## Local Backend
+
+The repo now includes a zero-cost local mock backend. It uses only Node.js built-in modules and demonstrates auth, roles, order APIs, escrow simulation, delivery proof checks, disputes, evidence metadata, and audit logs.
+
+Run:
+
+```powershell
+npm run api
+```
+
+Health check:
+
+```text
+http://127.0.0.1:8080/health
 ```
 
 ## Deploy
@@ -93,6 +109,11 @@ Production planning has been added under `docs/`:
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): phased path from prototype to real pilot
 - [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md): how millers, buyers, ops, and sales users should use the app
 - [`docs/MARKET_LAUNCH_CHECKLIST.md`](docs/MARKET_LAUNCH_CHECKLIST.md): public demo, field pilot, and real transaction readiness checklist
+- [`docs/GITHUB_PAGES_STEPS.md`](docs/GITHUB_PAGES_STEPS.md): exact steps to enable the free public deployed link
+- [`docs/INTEGRATION_GUIDE.md`](docs/INTEGRATION_GUIDE.md): free mock integrations now and paid/partner integrations later
+- [`docs/LEGAL_TEMPLATES.md`](docs/LEGAL_TEMPLATES.md): starter legal/privacy/consent text for lawyer review
+- [`docs/SUPPORT_PLAYBOOK.md`](docs/SUPPORT_PLAYBOOK.md): free pilot support process and escalation plan
+- [`docs/SECURITY_TESTING.md`](docs/SECURITY_TESTING.md): free checks now and pre-money security checklist
 
 ## Sensitive Information Policy
 
