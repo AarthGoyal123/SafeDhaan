@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeDhaan Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="SafeDhaan navigation">
+        <div class="brand">
+          <div class="brand-mark">SD</div>
+          <div>
+            <strong>SafeDhaan</strong>
+            <span>Rice trade secured</span>
+          </div>
+        </div>
+        <nav class="nav-list" id="navList"></nav>
+        <div class="support-panel">
+          <span class="eyebrow">Pilot hotline</span>
+          <strong>15 min response SLA</strong>
+          <p>Escrow, dispatch, and dispute issues route to operations instantly.</p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Karnal pilot workspace</span>
+            <h1 id="screenTitle">Miller Dashboard</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">
+              <span data-icon="theme"></span>
+            </button>
+            <button class="primary-action" id="newOrderButton">
+              <span data-icon="plus"></span>
+              New Order
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-band">
+          <div>
+            <span class="eyebrow">Before rice leaves the mill</span>
+            <h2>Buyer verified. Funds locked. Delivery tracked.</h2>
+            <p>SafeDhaan converts WhatsApp-based rice deals into protected digital transactions with escrow, GPS proof, and lab-backed quality decisions.</p>
+          </div>
+          <div class="hero-metrics" aria-label="Key metrics">
+            <div><strong>1-3 days</strong><span>target payout</span></div>
+            <div><strong>742</strong><span>buyer score</span></div>
+            <div><strong>₹16.5L</strong><span>escrow locked</span></div>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel wide" id="mainPanel"></div>
+          <div class="panel" id="sidePanel"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="orderModal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">Create protected trade</span>
+            <h2 id="modalTitle">New SafeDhaan Order</h2>
+          </div>
+          <button class="icon-button" id="closeModal" aria-label="Close order form" title="Close">
+            <span data-icon="close"></span>
+          </button>
+        </div>
+        <form id="orderForm" class="order-form">
+          <label>
+            Buyer
+            <select name="buyer">
+              <option>Ramesh Traders Pvt Ltd</option>
+              <option>Delhi Premium Exports</option>
+              <option>KR Agro Wholesale</option>
+            </select>
+          </label>
+          <label>
+            Rice grade
+            <select name="grade">
+              <option>1121 Basmati Steam</option>
+              <option>Pusa Basmati Raw</option>
+              <option>PR-11 Sella</option>
+            </select>
+          </label>
+          <label>
+            Quantity, tonnes
+            <input name="quantity" type="number" min="1" value="30" />
+          </label>
+          <label>
+            Price per tonne
+            <input name="price" type="number" min="10000" value="55000" />
+          </label>
+          <div class="form-total">
+            <span>Escrow amount</span>
+            <strong id="formTotal">₹16.50 lakh</strong>
+          </div>
+          <button class="primary-action full" type="submit">
+            <span data-icon="lock"></span>
+            Send Escrow Request
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
