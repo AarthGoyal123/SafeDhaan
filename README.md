@@ -21,6 +21,8 @@ SafeDhaan is a deployable working prototype for a B2B rice-trade safety platform
 - Pilot CRM for tracking first mills without paid software
 - Printable/copyable protected order summary for sales and onboarding
 - Hindi sales pitch helper for field visits
+- First-run guided onboarding and in-app product guide
+- Trust Kit that explains public-demo readiness and real-launch limitations
 - Mobile-responsive UI and light/dark mode
 - Netlify, Vercel, GitHub Pages, and static-host deployment support
 
@@ -89,6 +91,8 @@ Production planning has been added under `docs/`:
 - [`docs/SECURITY_PRIVACY.md`](docs/SECURITY_PRIVACY.md): secret handling, RBAC, payment security, evidence security, DPDP readiness
 - [`docs/DEPLOYMENT_PLAN.md`](docs/DEPLOYMENT_PLAN.md): static prototype deployment and production deployment path
 - [`docs/ROADMAP.md`](docs/ROADMAP.md): phased path from prototype to real pilot
+- [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md): how millers, buyers, ops, and sales users should use the app
+- [`docs/MARKET_LAUNCH_CHECKLIST.md`](docs/MARKET_LAUNCH_CHECKLIST.md): public demo, field pilot, and real transaction readiness checklist
 
 ## Sensitive Information Policy
 
